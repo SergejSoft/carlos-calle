@@ -111,7 +111,7 @@ export const translations = {
       },
       price: {
         title: 'Price',
-        amount: '10€',
+        amount: '15€',
         perTournament: 'per tournament',
       },
       schedule: {
@@ -129,6 +129,39 @@ export const translations = {
         courts: '3 courts',
       },
       cta: 'Contact to Participate',
+      highlight: {
+        badge: 'Special event',
+        title: 'Christmas Super Tournament',
+        organizers: 'La Quilla · Moveet · Escuela Carlos Calle',
+        date: 'Friday 18 and Saturday 19 December 2026',
+        intro: 'Get ready, one of the biggest events of the year is here! Two days of padel, competition, fun, surprises and, above all, a fantastic atmosphere.',
+        stats: [
+          { value: '10', label: 'teams' },
+          { value: '60', label: 'players' },
+          { value: '2 + 4', label: 'girls + boys per team' },
+        ],
+        format: {
+          title: 'Team format',
+          summary: '10 teams with 2 girls and 4 boys each: 60 players in total.',
+          note: 'The tournament starts on Friday 18 in the afternoon and continues through the whole of Saturday 19. Not every team plays on Friday: the organisation will announce the schedule and playing turns for each team.',
+        },
+        featuresTitle: 'What to expect?',
+        features: {
+          test: 'Test the new Adidas 2027 season padel rackets',
+          raffles: 'Surprise raffles',
+          racketRaffle: 'Raffle of a padel racket',
+          music: 'Music and a great atmosphere throughout the tournament',
+          food: 'Food and much more',
+          prizes: 'Big prizes',
+          bestPlayer: 'Special award for the BEST PLAYER OF THE TOURNAMENT',
+        },
+        closing: {
+          title: 'Big closing party',
+          text: 'We want to end these two days the way they deserve: good music, fun, celebration and a great atmosphere to share with all the participants. Because we do not only come here to compete... WE COME TO ENJOY!',
+        },
+        cta: 'Register on WhatsApp',
+        whatsappMessage: 'Hi, I would like to register for the Christmas Super Tournament on 18 and 19 December.',
+      },
     },
   },
   es: {
@@ -184,7 +217,7 @@ export const translations = {
       },
       price: {
         title: 'Precio',
-        amount: '10€',
+        amount: '15€',
         perTournament: 'por torneo',
       },
       schedule: {
@@ -202,6 +235,39 @@ export const translations = {
         courts: '3 pistas',
       },
       cta: 'Contactar para Participar',
+      highlight: {
+        badge: 'Evento especial',
+        title: 'Supertorneo de Navidad',
+        organizers: 'La Quilla · Moveet · Escuela Carlos Calle',
+        date: 'Viernes 18 y sábado 19 de diciembre de 2026',
+        intro: '¡Prepárate porque llega uno de los grandes eventos del año! Dos días de pádel, competición, diversión, sorpresas y, sobre todo, muchísimo ambiente.',
+        stats: [
+          { value: '10', label: 'equipos' },
+          { value: '60', label: 'jugadores' },
+          { value: '2 + 4', label: 'chicas + chicos por equipo' },
+        ],
+        format: {
+          title: 'Formato por equipos',
+          summary: '10 equipos con 2 chicas y 4 chicos cada uno: 60 jugadores en total.',
+          note: 'El torneo comienza el viernes 18 por la tarde y continúa durante toda la jornada del sábado 19. No todos los equipos juegan el viernes: la organización comunicará los horarios y turnos de juego de cada equipo.',
+        },
+        featuresTitle: '¿Qué nos espera?',
+        features: {
+          test: 'Test de palas Adidas de la nueva temporada 2027',
+          raffles: 'Sorteos sorpresa',
+          racketRaffle: 'Sorteo de una pala',
+          music: 'Música y ambientazo durante el torneo',
+          food: 'Comida y muchas cosas más',
+          prizes: 'Grandes premios',
+          bestPlayer: 'Premio especial al MEJOR JUGADOR DEL TORNEO',
+        },
+        closing: {
+          title: 'Gran fiesta de clausura',
+          text: 'Queremos terminar estos dos días como se merece: buena música, diversión, celebración y un gran ambiente para compartir entre todos los participantes. Porque aquí no venimos solamente a competir... ¡VENIMOS A DISFRUTAR!',
+        },
+        cta: 'Inscripción por WhatsApp',
+        whatsappMessage: 'Hola, quiero inscribirme en el Supertorneo de Navidad del 18 y 19 de diciembre.',
+      },
     },
     footer: {
       padelClubs: 'Clubes de Pádel en Gran Canaria',
@@ -316,7 +382,7 @@ export const translations = {
       },
       price: {
         title: 'Preis',
-        amount: '10€',
+        amount: '15€',
         perTournament: 'pro Turnier',
       },
       schedule: {
@@ -334,6 +400,39 @@ export const translations = {
         courts: '3 Plätze',
       },
       cta: 'Kontakt zur Teilnahme',
+      highlight: {
+        badge: 'Sonderveranstaltung',
+        title: 'Weihnachts-Superturnier',
+        organizers: 'La Quilla · Moveet · Escuela Carlos Calle',
+        date: 'Freitag, 18. und Samstag, 19. Dezember 2026',
+        intro: 'Mach dich bereit, eines der größten Events des Jahres steht an! Zwei Tage Padel, Wettkampf, Spaß, Überraschungen und vor allem jede Menge gute Stimmung.',
+        stats: [
+          { value: '10', label: 'Teams' },
+          { value: '60', label: 'Spieler' },
+          { value: '2 + 4', label: 'Damen + Herren pro Team' },
+        ],
+        format: {
+          title: 'Teamformat',
+          summary: '10 Teams mit je 2 Damen und 4 Herren: insgesamt 60 Spieler.',
+          note: 'Das Turnier beginnt am Freitag, 18. Dezember, am Nachmittag und läuft den ganzen Samstag, 19. Dezember, weiter. Nicht alle Teams spielen am Freitag: Die Organisation gibt die Zeiten und Spielrunden für jedes Team bekannt.',
+        },
+        featuresTitle: 'Was erwartet uns?',
+        features: {
+          test: 'Test der neuen Adidas Padel-Schläger der Saison 2027',
+          raffles: 'Überraschungsverlosungen',
+          racketRaffle: 'Verlosung eines Padel-Schlägers',
+          music: 'Musik und großartige Stimmung während des gesamten Turniers',
+          food: 'Essen und vieles mehr',
+          prizes: 'Große Preise',
+          bestPlayer: 'Sonderpreis für den BESTEN SPIELER DES TURNIERS',
+        },
+        closing: {
+          title: 'Große Abschlussparty',
+          text: 'Wir wollen diese zwei Tage so ausklingen lassen, wie sie es verdienen: gute Musik, Spaß, Feiern und eine großartige Atmosphäre zum Teilen mit allen Teilnehmern. Denn hier kommen wir nicht nur zum Wettkämpfen... WIR KOMMEN, UM ZU GENIESSEN!',
+        },
+        cta: 'Per WhatsApp anmelden',
+        whatsappMessage: 'Hallo, ich möchte mich für das Weihnachts-Superturnier am 18. und 19. Dezember anmelden.',
+      },
     },
     footer: {
       padelClubs: 'Padel Clubs in Gran Canaria',

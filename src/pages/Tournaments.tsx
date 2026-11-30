@@ -1,4 +1,17 @@
-import { Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  CalendarDays,
+  Gift,
+  Medal,
+  Music,
+  PartyPopper,
+  Phone,
+  Sparkles,
+  Star,
+  Trophy,
+  Users,
+  UtensilsCrossed,
+} from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import { IMAGES } from '../constants/images';
@@ -8,12 +21,60 @@ interface Props {
   language: Language;
 }
 
+// The highlight offer (Gran Fiesta del Pádel, 19 December) is hidden automatically
+// once 20 December is over. End of 20 Dec, Canary Islands time (UTC+0 in winter).
+const HIGHLIGHT_END = new Date('2026-12-21T00:00:00Z').getTime();
+const FADE_DURATION_MS = 700;
+
+const FEATURES = [
+  { key: 'test', Icon: Sparkles },
+  { key: 'raffles', Icon: Gift },
+  { key: 'racketRaffle', Icon: Trophy },
+  { key: 'music', Icon: Music },
+  { key: 'food', Icon: UtensilsCrossed },
+  { key: 'prizes', Icon: Medal },
+  { key: 'bestPlayer', Icon: Star },
+] as const;
+
 export default function Tournaments({ language }: Props) {
   const t = translations[language];
+  const [showHighlight, setShowHighlight] = useState(() => Date.now() < HIGHLIGHT_END);
+  const [highlightFading, setHighlightFading] = useState(false);
+
+  useEffect(() => {
+    if (!showHighlight) return;
+
+    const msLeft = HIGHLIGHT_END - Date.now();
+    if (msLeft <= 0) {
+      setShowHighlight(false);
+      return;
+    }
+
+    let removeTimer: ReturnType<typeof setTimeout>;
+    const timer = setTimeout(() => {
+      // Offer expired while the page was open: fade it out before removing it.
+      setHighlightFading(true);
+      removeTimer = setTimeout(() => setShowHighlight(false), FADE_DURATION_MS);
+    }, msLeft);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(removeTimer);
+    };
+  }, [showHighlight]);
 
   const handleWhatsAppClick = () => {
     trackWhatsAppClick('tournament-participation');
   };
+
+  const handleHighlightWhatsAppClick = () => {
+    trackWhatsAppClick('gran-fiesta-del-padel-registration');
+  };
+
+  const highlight = t.tournamentsPage.highlight;
+  const highlightWhatsAppLink = `https://wa.me/34634774312?text=${encodeURIComponent(
+    highlight.whatsappMessage
+  )}`;
 
   return (
     <div className="pt-20 min-h-screen bg-white">
@@ -22,6 +83,96 @@ export default function Tournaments({ language }: Props) {
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold mb-6 text-gray-900">{t.tournamentsPage.title}</h1>
         </div>
+
+        {/* Highlight Tournament Offer (visible until 20 December) */}
+        {showHighlight && (
+          <div
+            className={`mb-12 transition-opacity duration-700 ${highlightFading ? 'opacity-0' : 'opacity-100'}`}
+            aria-hidden={highlightFading}
+          >
+            <div className="relative overflow-hidden rounded-2xl bg-slate-900 shadow-2xl ring-4 ring-lime-400">
+              {/* Poster + event headline */}
+              <div className="grid md:grid-cols-[minmax(0,320px)_1fr] gap-8 items-center p-6 md:p-10">
+                <img
+                  src={IMAGES.HIGHLIGHT_TOURNAMENT_POSTER}
+                  alt={`${highlight.title} – ${highlight.date}`}
+                  className="w-full max-w-xs mx-auto rounded-xl shadow-xl"
+                />
+                <div className="text-white">
+                  <span className="inline-block bg-lime-400 text-slate-900 text-sm font-bold uppercase tracking-wide px-4 py-1 rounded-full mb-4">
+                    {highlight.badge}
+                  </span>
+                  <h2 className="text-3xl md:text-4xl font-extrabold mb-2 text-lime-400">
+                    {highlight.title}
+                  </h2>
+                  <p className="text-xs md:text-sm uppercase tracking-widest text-gray-400 mb-4">
+                    {highlight.organizers}
+                  </p>
+                  <p className="flex items-center gap-2 text-xl font-semibold mb-4">
+                    <CalendarDays className="text-lime-400" size={24} />
+                    {highlight.date}
+                  </p>
+                  <p className="text-gray-300 mb-6">{highlight.intro}</p>
+
+                  {/* Key numbers */}
+                  <dl className="grid grid-cols-3 gap-3 mb-8">
+                    {highlight.stats.map((stat: { value: string; label: string }) => (
+                      <div key={stat.label} className="rounded-lg bg-white/10 px-2 py-3 text-center">
+                        <dt className="text-2xl md:text-3xl font-extrabold text-lime-400">{stat.value}</dt>
+                        <dd className="text-[11px] md:text-xs uppercase tracking-wide text-gray-300 mt-1">
+                          {stat.label}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <a
+                    href={highlightWhatsAppLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleHighlightWhatsAppClick}
+                    className="inline-flex items-center gap-3 bg-green-500 text-white px-8 py-4 rounded-lg text-xl font-semibold hover:bg-green-600 transition-colors shadow-lg"
+                  >
+                    <Phone size={28} />
+                    {highlight.cta}
+                  </a>
+                </div>
+              </div>
+
+              {/* Format + programme */}
+              <div className="grid md:grid-cols-2 gap-6 px-6 md:px-10 pb-8 md:pb-10">
+                <div className="rounded-xl bg-white/5 p-6 ring-1 ring-white/10">
+                  <h3 className="flex items-center gap-2 text-xl font-bold text-white mb-3">
+                    <Users className="text-lime-400" size={22} />
+                    {highlight.format.title}
+                  </h3>
+                  <p className="text-gray-200 mb-3">{highlight.format.summary}</p>
+                  <p className="text-sm text-gray-400">{highlight.format.note}</p>
+                </div>
+                <div className="rounded-xl bg-white/5 p-6 ring-1 ring-white/10">
+                  <h3 className="text-xl font-bold text-white mb-3">{highlight.featuresTitle}</h3>
+                  <ul className="space-y-2">
+                    {FEATURES.map(({ key, Icon }) => (
+                      <li key={key} className="flex items-start gap-3 text-gray-200">
+                        <Icon className="text-lime-400 shrink-0 mt-0.5" size={18} />
+                        <span>{highlight.features[key]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Closing party */}
+              <div className="bg-lime-400 px-6 md:px-10 py-6">
+                <h3 className="flex items-center gap-2 text-xl font-extrabold text-slate-900 mb-2">
+                  <PartyPopper size={22} />
+                  {highlight.closing.title}
+                </h3>
+                <p className="text-slate-900/80">{highlight.closing.text}</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Tournament Image */}
         <div className="mb-12">
@@ -115,4 +266,3 @@ export default function Tournaments({ language }: Props) {
     </div>
   );
 }
-
