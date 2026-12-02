@@ -15,7 +15,8 @@ import {
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import { IMAGES } from '../constants/images';
-import { trackWhatsAppClick } from '../utils/analytics';
+import { trackEvent, trackWhatsAppClick } from '../utils/analytics';
+import SignupSheet from '../components/SignupSheet';
 
 interface Props {
   language: Language;
@@ -126,16 +127,26 @@ export default function Tournaments({ language }: Props) {
                     ))}
                   </dl>
 
-                  <a
-                    href={highlightWhatsAppLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleHighlightWhatsAppClick}
-                    className="inline-flex items-center gap-3 bg-green-500 text-white px-8 py-4 rounded-lg text-xl font-semibold hover:bg-green-600 transition-colors shadow-lg"
-                  >
-                    <Phone size={28} />
-                    {highlight.cta}
-                  </a>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a
+                      href="#apuntate"
+                      onClick={() => trackEvent('supertorneo_cta_click')}
+                      className="inline-flex items-center gap-3 bg-lime-400 text-slate-900 px-8 py-4 rounded-lg text-xl font-bold hover:bg-lime-300 transition-colors shadow-lg"
+                    >
+                      <Users size={26} />
+                      {highlight.cta}
+                    </a>
+                    <a
+                      href={highlightWhatsAppLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleHighlightWhatsAppClick}
+                      className="inline-flex items-center gap-2 text-green-400 font-semibold hover:text-green-300"
+                    >
+                      <Phone size={18} />
+                      {highlight.whatsappCta}
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -161,6 +172,9 @@ export default function Tournaments({ language }: Props) {
                   </ul>
                 </div>
               </div>
+
+              {/* Team sign-up sheet */}
+              <SignupSheet language={language} />
 
               {/* Closing party */}
               <div className="bg-lime-400 px-6 md:px-10 py-6">
