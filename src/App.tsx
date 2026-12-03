@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Language } from './types';
 import Navbar from './components/Navbar';
@@ -10,7 +10,15 @@ import PadelClubs from './pages/PadelClubs';
 import WhyPadel from './pages/WhyPadel';
 
 function App() {
-  const [language, setLanguage] = useState<Language>('es');
+  // ?lang=en / ?lang=de opens the site in that language (used by hreflang links).
+  const [language, setLanguage] = useState<Language>(() => {
+    const lang = new URLSearchParams(window.location.search).get('lang');
+    return lang === 'en' || lang === 'de' ? lang : 'es';
+  });
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   return (
     <BrowserRouter>

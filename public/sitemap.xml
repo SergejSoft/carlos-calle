@@ -1,23 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://carloscalle.com/</loc>
+    <loc>https://carlos-calle.pro/</loc>
     <lastmod>2024-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://carloscalle.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://carloscalle.com/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://carloscalle.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/" />
   </url>
   <url>
-    <loc>https://carloscalle.com/private</loc>
+    <loc>https://carlos-calle.pro/private</loc>
     <lastmod>2024-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://carloscalle.com/private" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://carloscalle.com/private" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://carloscalle.com/private" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/private" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/private" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/private" />
+  </url>
+  <url>
+    <loc>https://carlos-calle.pro/tournaments</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/tournaments" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/tournaments?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/tournaments?lang=de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlos-calle.pro/tournaments" />
+    <image:image>
+      <image:loc>https://carlos-calle.pro/images/supertorneo-navidad-share.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>
 
