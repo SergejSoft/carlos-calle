@@ -1,3 +1,8 @@
+# Tournament page: same app, with its own title, share preview and Event data
+# in the static HTML (built by vite.config.ts → seo/tournaments.html)
+/tournaments  /seo/tournaments.html  200
+/tournaments/ /seo/tournaments.html  200
+
 # SPA fallback - serve index.html for all routes
 # Netlify serves actual files (assets, images, etc.) before applying redirects
 /* /index.html 200

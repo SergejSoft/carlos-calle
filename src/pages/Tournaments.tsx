@@ -17,6 +17,7 @@ import { translations } from '../data/translations';
 import { IMAGES } from '../constants/images';
 import { trackEvent, trackWhatsAppClick } from '../utils/analytics';
 import SignupSheet from '../components/SignupSheet';
+import { SUPERTORNEO_SEO } from '../data/supertorneoSeo';
 
 interface Props {
   language: Language;
@@ -63,6 +64,19 @@ export default function Tournaments({ language }: Props) {
       clearTimeout(removeTimer);
     };
   }, [showHighlight]);
+
+  // Page title and description in the visitor's language; restored when leaving the page.
+  useEffect(() => {
+    const seo = SUPERTORNEO_SEO[language];
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const previous = { title: document.title, description: meta?.content };
+    document.title = seo.title;
+    if (meta) meta.content = seo.description;
+    return () => {
+      document.title = previous.title;
+      if (meta && previous.description !== undefined) meta.content = previous.description;
+    };
+  }, [language]);
 
   const handleWhatsAppClick = () => {
     trackWhatsAppClick('tournament-participation');
