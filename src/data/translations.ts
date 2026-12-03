@@ -144,7 +144,7 @@ export const translations = {
         format: {
           title: 'Team format',
           summary: '10 teams with 2 girls and 4 boys each: 60 players in total.',
-          levels: 'Each team is one level stronger than the one before: Team A is for total beginners and Team J for the strongest players. Pick the team that matches your level.',
+          levels: 'Teams go up by Playtomic level, from 0.5 to a maximum of 3.0: Team A (0.5–0.75) is for total beginners and Team J (2.75–3.0) for the strongest players. Pick the team that matches your Playtomic level.',
           note: 'The tournament is a full day on Saturday 19 December, with food and drinks included. Entry is 25€ per player. The organisation will announce the schedule and playing turns for each team.',
         },
         featuresTitle: 'What to expect?',
@@ -166,8 +166,8 @@ export const translations = {
         whatsappCta: 'Questions? Write to us on WhatsApp',
         signup: {
           title: 'Choose your team',
-          intro: 'Tap a free spot in the team you want and type your name. No account or sign-up needed. Teams go up in level from A (total beginners) to J (strongest players), so choose the one that fits your game.',
-          level: 'Level {n}',
+          intro: 'Tap a free spot in the team you want and type your name. No account or sign-up needed. Teams go up by Playtomic level, from A (0.5, total beginners) to J (3.0, strongest players), so choose the one that matches your level.',
+          level: 'Playtomic {range}',
           levelFirst: 'Total beginners',
           levelLast: 'Strongest players',
           playersCount: '{n}/{total} players',
@@ -291,7 +291,7 @@ export const translations = {
         format: {
           title: 'Formato por equipos',
           summary: '10 equipos con 2 chicas y 4 chicos cada uno: 60 jugadores en total.',
-          levels: 'Cada equipo tiene un nivel más alto que el anterior: el Equipo A es para principiantes totales y el Equipo J para los jugadores más fuertes. Elige el equipo que encaje con tu nivel.',
+          levels: 'Los equipos suben por nivel de Playtomic, de 0,5 hasta un máximo de 3,0: el Equipo A (0,5–0,75) es para principiantes totales y el Equipo J (2,75–3,0) para los jugadores más fuertes. Elige el equipo que encaje con tu nivel de Playtomic.',
           note: 'El torneo dura todo el día del sábado 19 de diciembre, con comida y bebida incluidas. La inscripción cuesta 25€ por jugador. La organización comunicará los horarios y turnos de juego de cada equipo.',
         },
         featuresTitle: '¿Qué nos espera?',
@@ -313,8 +313,8 @@ export const translations = {
         whatsappCta: '¿Dudas? Escríbenos por WhatsApp',
         signup: {
           title: 'Elige tu equipo',
-          intro: 'Toca un hueco libre en el equipo que quieras y escribe tu nombre. Sin cuentas ni registro. Los equipos suben de nivel del A (principiantes totales) al J (los jugadores más fuertes), así que elige el que encaje con tu juego.',
-          level: 'Nivel {n}',
+          intro: 'Toca un hueco libre en el equipo que quieras y escribe tu nombre. Sin cuentas ni registro. Los equipos suben por nivel de Playtomic, del A (0,5, principiantes totales) al J (3,0, los más fuertes), así que elige el que encaje con tu nivel.',
+          level: 'Playtomic {range}',
           levelFirst: 'Principiantes totales',
           levelLast: 'Los más fuertes',
           playersCount: '{n}/{total} jugadores',
@@ -497,7 +497,7 @@ export const translations = {
         format: {
           title: 'Teamformat',
           summary: '10 Teams mit je 2 Damen und 4 Herren: insgesamt 60 Spieler.',
-          levels: 'Jedes Team ist eine Stufe stärker als das vorherige: Team A ist für absolute Anfänger, Team J für die stärksten Spieler. Wähle das Team, das zu deinem Niveau passt.',
+          levels: 'Die Teams steigen nach Playtomic-Level, von 0,5 bis maximal 3,0: Team A (0,5–0,75) ist für absolute Anfänger, Team J (2,75–3,0) für die stärksten Spieler. Wähle das Team, das zu deinem Playtomic-Level passt.',
           note: 'Das Turnier geht den ganzen Samstag, 19. Dezember, mit Essen und Getränken inklusive. Die Teilnahme kostet 25€ pro Spieler. Die Organisation gibt die Zeiten und Spielrunden für jedes Team bekannt.',
         },
         featuresTitle: 'Was erwartet uns?',
@@ -519,8 +519,8 @@ export const translations = {
         whatsappCta: 'Fragen? Schreib uns auf WhatsApp',
         signup: {
           title: 'Wähle dein Team',
-          intro: 'Tippe auf einen freien Platz im gewünschten Team und gib deinen Namen ein. Kein Konto, keine Registrierung. Die Teams steigen im Niveau von A (absolute Anfänger) bis J (die stärksten Spieler), also wähle das, das zu deinem Spiel passt.',
-          level: 'Level {n}',
+          intro: 'Tippe auf einen freien Platz im gewünschten Team und gib deinen Namen ein. Kein Konto, keine Registrierung. Die Teams steigen nach Playtomic-Level von A (0,5, absolute Anfänger) bis J (3,0, die Stärksten), also wähle das, das zu deinem Level passt.',
+          level: 'Playtomic {range}',
           levelFirst: 'Absolute Anfänger',
           levelLast: 'Die Stärksten',
           playersCount: '{n}/{total} Spieler',

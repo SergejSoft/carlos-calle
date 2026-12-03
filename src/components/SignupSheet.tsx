@@ -66,13 +66,24 @@ function countPlayers(roster: PublicRoster | null): number {
   return Object.values(roster.teams).reduce((n, t) => n + t.girls.length + t.boys.length, 0);
 }
 
-// Teams go up in level: A is for total beginners, the last team for the strongest players.
+// Teams go up by Playtomic level in 0.25 steps: A = 0.5–0.75 (total beginners) … J = 2.75–3.0 (max).
+const PLAYTOMIC_MIN = 0.5;
+const PLAYTOMIC_STEP = 0.25;
+
+function formatLevel(n: number, decimalComma: boolean): string {
+  const text = Number.isInteger(n * 2) ? n.toFixed(1) : n.toFixed(2);
+  return decimalComma ? text.replace('.', ',') : text;
+}
+
 function levelLabel(
   s: { level: string; levelFirst: string; levelLast: string },
-  team: string
+  team: string,
+  decimalComma = false
 ): string {
   const i = SUPERTORNEO.teams.indexOf(team as (typeof SUPERTORNEO.teams)[number]);
-  const level = s.level.replace('{n}', String(i + 1));
+  const low = PLAYTOMIC_MIN + i * PLAYTOMIC_STEP;
+  const range = `${formatLevel(low, decimalComma)}–${formatLevel(low + PLAYTOMIC_STEP, decimalComma)}`;
+  const level = s.level.replace('{range}', range);
   if (i === 0) return `${level} · ${s.levelFirst}`;
   if (i === SUPERTORNEO.teams.length - 1) return `${level} · ${s.levelLast}`;
   return level;
@@ -86,14 +97,14 @@ function whatsappList(roster: PublicRoster): string {
     '',
     '📅 Sábado 19 de diciembre · todo el día',
     '🍽️ Comida y bebida incluidas · 25€ por jugador',
-    '📈 Los equipos suben de nivel: A = principiantes totales … J = los más fuertes',
+    '📈 Niveles Playtomic: A = 0,5 (principiantes totales) … J = 3,0 (máximo)',
     '',
     '📋 LISTADO DE EQUIPOS',
     '',
   ];
   for (const t of SUPERTORNEO.teams) {
     const team = roster.teams[t];
-    parts.push(line, '', `🔵 EQUIPO ${t} · ${levelLabel(translations.es.tournamentsPage.highlight.signup, t)}`, '', '👩 Chicas:');
+    parts.push(line, '', `🔵 EQUIPO ${t} · ${levelLabel(translations.es.tournamentsPage.highlight.signup, t, true)}`, '', '👩 Chicas:');
     for (let i = 0; i < SUPERTORNEO.caps.girls; i++) parts.push(`${i + 1}. ${team.girls[i]?.name ?? ''}`);
     parts.push('', '👨 Chicos:');
     for (let i = 0; i < SUPERTORNEO.caps.boys; i++) {
@@ -361,7 +372,7 @@ export default function SignupSheet({ language }: Props) {
                     <span className="font-bold text-white">
                       {s.team} {t}
                       <span className="block text-[11px] font-semibold uppercase tracking-wide text-lime-400">
-                        {levelLabel(s, t)}
+                        {levelLabel(s, t, language !== 'en')}
                       </span>
                     </span>
                     <span
