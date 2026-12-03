@@ -166,7 +166,18 @@ export default async (req: Request, context: Context): Promise<Response> => {
   const key = SUPERTORNEO.key;
 
   const load = async () => {
-    const result = await store.getWithMetadata(key, { type: 'json' });
+    let result = await store.getWithMetadata(key, { type: 'json' });
+    // First production read: carry over sign-ups made on the preview (the sheet was
+    // shared from the preview before launch). Runs only while production is empty.
+    if (!result && isProduction) {
+      const early = await getStore({ name: 'tournament-rosters-test', consistency: 'strong' }).get(key, {
+        type: 'json',
+      });
+      if (early) {
+        await store.setJSON(key, early, { onlyIfNew: true });
+        result = await store.getWithMetadata(key, { type: 'json' });
+      }
+    }
     const roster = (result?.data as StoredRoster | undefined) ?? emptyRoster();
     // Make sure every configured team exists, even if the config grew.
     for (const t of SUPERTORNEO.teams) roster.teams[t] ??= { girls: [], boys: [] };
