@@ -4,21 +4,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://carlos-calle.pro/</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/" />
-  </url>
-  <url>
-    <loc>https://carlos-calle.pro/private</loc>
-    <lastmod>2024-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/private" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/private" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/private" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlos-calle.pro/" />
   </url>
   <url>
     <loc>https://carlos-calle.pro/tournaments</loc>
@@ -33,5 +25,34 @@
       <image:loc>https://carlos-calle.pro/images/supertorneo-navidad-share.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://carlos-calle.pro/private</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/private" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/private?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/private?lang=de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlos-calle.pro/private" />
+  </url>
+  <url>
+    <loc>https://carlos-calle.pro/padel-clubs</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/padel-clubs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/padel-clubs?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/padel-clubs?lang=de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlos-calle.pro/padel-clubs" />
+  </url>
+  <url>
+    <loc>https://carlos-calle.pro/why-padel</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://carlos-calle.pro/why-padel" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://carlos-calle.pro/why-padel?lang=en" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://carlos-calle.pro/why-padel?lang=de" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://carlos-calle.pro/why-padel" />
+  </url>
 </urlset>
-
