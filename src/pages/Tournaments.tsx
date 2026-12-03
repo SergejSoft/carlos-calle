@@ -4,13 +4,13 @@ import {
   Gift,
   Medal,
   Music,
+  Package,
   PartyPopper,
   Phone,
   Sparkles,
   Star,
   Trophy,
   Users,
-  UtensilsCrossed,
 } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
@@ -32,7 +32,7 @@ const FEATURES = [
   { key: 'raffles', Icon: Gift },
   { key: 'racketRaffle', Icon: Trophy },
   { key: 'music', Icon: Music },
-  { key: 'food', Icon: UtensilsCrossed },
+  { key: 'welcomePack', Icon: Package },
   { key: 'prizes', Icon: Medal },
   { key: 'bestPlayer', Icon: Star },
 ] as const;
