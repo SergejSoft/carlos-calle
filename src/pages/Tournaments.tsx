@@ -22,7 +22,7 @@ interface Props {
   language: Language;
 }
 
-// The highlight offer (Gran Fiesta del Pádel, 19 December) is hidden automatically
+// The highlight offer (Christmas Supertorneo, Saturday 19 December) is hidden automatically
 // once 20 December is over. End of 20 Dec, Canary Islands time (UTC+0 in winter).
 const HIGHLIGHT_END = new Date('2026-12-21T00:00:00Z').getTime();
 const FADE_DURATION_MS = 700;
@@ -116,7 +116,7 @@ export default function Tournaments({ language }: Props) {
                   <p className="text-gray-300 mb-6">{highlight.intro}</p>
 
                   {/* Key numbers */}
-                  <dl className="grid grid-cols-3 gap-3 mb-8">
+                  <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
                     {highlight.stats.map((stat: { value: string; label: string }) => (
                       <div key={stat.label} className="rounded-lg bg-white/10 px-2 py-3 text-center">
                         <dt className="text-2xl md:text-3xl font-extrabold text-lime-400">{stat.value}</dt>
@@ -158,6 +158,7 @@ export default function Tournaments({ language }: Props) {
                     {highlight.format.title}
                   </h3>
                   <p className="text-gray-200 mb-3">{highlight.format.summary}</p>
+                  <p className="text-gray-200 mb-3">{highlight.format.levels}</p>
                   <p className="text-sm text-gray-400">{highlight.format.note}</p>
                 </div>
                 <div className="rounded-xl bg-white/5 p-6 ring-1 ring-white/10">

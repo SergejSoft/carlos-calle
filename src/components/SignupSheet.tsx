@@ -66,13 +66,34 @@ function countPlayers(roster: PublicRoster | null): number {
   return Object.values(roster.teams).reduce((n, t) => n + t.girls.length + t.boys.length, 0);
 }
 
+// Teams go up in level: A is for total beginners, the last team for the strongest players.
+function levelLabel(
+  s: { level: string; levelFirst: string; levelLast: string },
+  team: string
+): string {
+  const i = SUPERTORNEO.teams.indexOf(team as (typeof SUPERTORNEO.teams)[number]);
+  const level = s.level.replace('{n}', String(i + 1));
+  if (i === 0) return `${level} · ${s.levelFirst}`;
+  if (i === SUPERTORNEO.teams.length - 1) return `${level} · ${s.levelLast}`;
+  return level;
+}
+
 // Same layout as the message Carlos posts in the WhatsApp group, with the names filled in.
 function whatsappList(roster: PublicRoster): string {
   const line = '━━━━━━━━━━━━━━';
-  const parts = ['🎄🔥🏆 SUPERTORNEO DE NAVIDAD 🏆🔥🎄', '', '📋 LISTADO DE EQUIPOS', ''];
+  const parts = [
+    '🎄🔥🏆 SUPERTORNEO DE NAVIDAD 🏆🔥🎄',
+    '',
+    '📅 Sábado 19 de diciembre · todo el día',
+    '🍽️ Comida y bebida incluidas · 25€ por jugador',
+    '📈 Los equipos suben de nivel: A = principiantes totales … J = los más fuertes',
+    '',
+    '📋 LISTADO DE EQUIPOS',
+    '',
+  ];
   for (const t of SUPERTORNEO.teams) {
     const team = roster.teams[t];
-    parts.push(line, '', `🔵 EQUIPO ${t}`, '', '👩 Chicas:');
+    parts.push(line, '', `🔵 EQUIPO ${t} · ${levelLabel(translations.es.tournamentsPage.highlight.signup, t)}`, '', '👩 Chicas:');
     for (let i = 0; i < SUPERTORNEO.caps.girls; i++) parts.push(`${i + 1}. ${team.girls[i]?.name ?? ''}`);
     parts.push('', '👨 Chicos:');
     for (let i = 0; i < SUPERTORNEO.caps.boys; i++) {
@@ -336,9 +357,12 @@ export default function SignupSheet({ language }: Props) {
               const cap = SUPERTORNEO.caps.girls + SUPERTORNEO.caps.boys;
               return (
                 <div key={t} className="rounded-lg bg-slate-800 p-3 ring-1 ring-white/10">
-                  <div className="mb-2 flex items-center justify-between">
+                  <div className="mb-2 flex items-start justify-between">
                     <span className="font-bold text-white">
                       {s.team} {t}
+                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-lime-400">
+                        {levelLabel(s, t)}
+                      </span>
                     </span>
                     <span
                       className={`text-xs font-semibold ${count === cap ? 'text-lime-400' : 'text-gray-400'}`}
