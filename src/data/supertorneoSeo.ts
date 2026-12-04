@@ -68,5 +68,6 @@ export const SUPERTORNEO_EVENT_JSONLD = {
     { '@type': 'Organization', name: 'La Quilla' },
     { '@type': 'Organization', name: 'Moveet' },
   ],
+  performer: { '@type': 'Organization', name: 'Escuela Carlos Calle' },
   maximumAttendeeCapacity: 60,
 } as const;
