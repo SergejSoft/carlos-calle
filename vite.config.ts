@@ -1,9 +1,11 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { tournamentsHtml } from './seo/tournamentsHtml';
+import { STATIC_ROUTES, homeHtml, routeHtml } from './seo/sitePages';
 
 // Writes seo/tournaments.html (served for /tournaments via public/_redirects) with
-// the tournament's own title, share preview and Event data in the static HTML.
+// the tournament's own title, share preview and Event data in the static HTML,
+// seo/<route>.html for the other pages, and a linked summary in index.html.
 function tournamentsSeoPage(): Plugin {
   return {
     name: 'tournaments-seo-page',
@@ -19,6 +21,16 @@ function tournamentsSeoPage(): Plugin {
         fileName: 'seo/tournaments.html',
         source: tournamentsHtml(String(index.source)),
       });
+      // Other routes get their own canonical instead of the homepage's.
+      for (const route of STATIC_ROUTES) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `seo${route.path}.html`,
+          source: routeHtml(String(index.source), route.path, route.title),
+        });
+      }
+      // Last: the homepage's raw HTML gets a readable summary with links.
+      index.source = homeHtml(String(index.source));
       },
     },
   };

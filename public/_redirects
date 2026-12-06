@@ -3,6 +3,14 @@
 /tournaments  /seo/tournaments.html  200
 /tournaments/ /seo/tournaments.html  200
 
+# Other pages: same app, but with their own canonical (seo/sitePages.ts)
+/private       /seo/private.html      200
+/private/      /seo/private.html      200
+/padel-clubs   /seo/padel-clubs.html  200
+/padel-clubs/  /seo/padel-clubs.html  200
+/why-padel     /seo/why-padel.html    200
+/why-padel/    /seo/why-padel.html    200
+
 # SPA fallback - serve index.html for all routes
 # Netlify serves actual files (assets, images, etc.) before applying redirects
 /* /index.html 200
