@@ -55,7 +55,7 @@ export function tournamentsHtml(indexHtml: string): string {
   const summary = `<div id="root"><main style="max-width:720px;margin:0 auto;padding:96px 16px;font-family:system-ui,sans-serif">
       <h1>Supertorneo de Navidad de Pádel en Las Palmas de Gran Canaria</h1>
       <p><strong>Sábado 19 de diciembre de 2026, todo el día.</strong> La Quilla · Moveet · Escuela Carlos Calle.</p>
-      <p>Torneo de pádel por equipos: 10 equipos de 2 chicas y 4 chicos, 60 jugadores. Inscripción 25€ por jugador con welcome pack (comida y bebida no incluidas). Nivel habitual en Playtomic: 1,5 a 3,0.</p>
+      <p>Torneo de pádel por equipos: 6 equipos de 2 chicas y 4 chicos, 36 jugadores. Inscripción 25€ por jugador con welcome pack (comida y bebida no incluidas). Nivel habitual en Playtomic: 1,5 a 3,0.</p>
       <p>Test de palas Adidas 2027, sorteos, música, grandes premios y fiesta de clausura.</p>
       <p><a href="${TOURNAMENTS_URL}#apuntate">Elige tu equipo y apúntate</a> · <a href="${SITE_URL}/">Escuela de pádel Carlos Calle</a></p>
     </main></div>`;

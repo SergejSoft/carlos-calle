@@ -3,7 +3,7 @@
 export const SUPERTORNEO = {
   // Storage key: change it for a new event to start with an empty sheet.
   key: 'supertorneo-navidad-2026',
-  teams: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'],
+  teams: ['A', 'B', 'C', 'D', 'E', 'F'],
   caps: { girls: 2, boys: 4 },
   maxNameLength: 40,
 } as const;

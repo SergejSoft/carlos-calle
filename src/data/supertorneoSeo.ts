@@ -12,19 +12,19 @@ export const SUPERTORNEO_SEO = {
   es: {
     title: 'Torneo de Pádel Las Palmas 19 de diciembre 2026 | Supertorneo de Navidad',
     description:
-      'Supertorneo de Navidad de pádel en Las Palmas de Gran Canaria, sábado 19 de diciembre de 2026, todo el día. 10 equipos, 25€ con welcome pack, test de palas Adidas 2027, sorteos y premios. Apúntate online.',
+      'Supertorneo de Navidad de pádel en Las Palmas de Gran Canaria, sábado 19 de diciembre de 2026, todo el día. 6 equipos, 25€ con welcome pack, test de palas Adidas 2027, sorteos y premios. Apúntate online.',
     shareTitle: 'Supertorneo de Navidad de Pádel · Sábado 19 de diciembre · Las Palmas',
   },
   en: {
     title: 'Padel Tournament Las Palmas 19 December 2026 | Christmas Super Tournament',
     description:
-      'Christmas padel tournament in Las Palmas de Gran Canaria on Saturday 19 December 2026, full day. 10 teams, 25€ with a welcome pack, Adidas 2027 racket test, raffles and prizes. Sign up online.',
+      'Christmas padel tournament in Las Palmas de Gran Canaria on Saturday 19 December 2026, full day. 6 teams, 25€ with a welcome pack, Adidas 2027 racket test, raffles and prizes. Sign up online.',
     shareTitle: 'Christmas Padel Super Tournament · Saturday 19 December · Las Palmas',
   },
   de: {
     title: 'Padel Turnier Las Palmas 19. Dezember 2026 | Weihnachts-Superturnier',
     description:
-      'Weihnachts-Padelturnier in Las Palmas de Gran Canaria am Samstag, 19. Dezember 2026, ganztägig. 10 Teams, 25€ inkl. Welcome Pack, Test der Adidas Schläger 2027, Verlosungen und Preise. Online anmelden.',
+      'Weihnachts-Padelturnier in Las Palmas de Gran Canaria am Samstag, 19. Dezember 2026, ganztägig. 6 Teams, 25€ inkl. Welcome Pack, Test der Adidas Schläger 2027, Verlosungen und Preise. Online anmelden.',
     shareTitle: 'Weihnachts-Padel-Superturnier · Samstag, 19. Dezember · Las Palmas',
   },
 } as const;
@@ -69,5 +69,5 @@ export const SUPERTORNEO_EVENT_JSONLD = {
     { '@type': 'Organization', name: 'Moveet' },
   ],
   performer: { '@type': 'Organization', name: 'Escuela Carlos Calle' },
-  maximumAttendeeCapacity: 60,
+  maximumAttendeeCapacity: 36,
 } as const;
