@@ -13,6 +13,9 @@ export type Gender = 'girls' | 'boys';
 export interface PublicEntry {
   id: string;
   name: string;
+  // Only in the organiser view (requests with the admin key). The public roster
+  // never carries phone numbers.
+  phone?: string;
 }
 
 export interface PublicTeam {
@@ -26,8 +29,8 @@ export interface PublicRoster {
 }
 
 export type RosterAction =
-  | { action: 'join'; team: string; gender: Gender; name: string }
-  | { action: 'rename'; id: string; token?: string; name: string }
+  | { action: 'join'; team: string; gender: Gender; name: string; phone?: string }
+  | { action: 'rename'; id: string; token?: string; name: string; phone?: string }
   | { action: 'leave'; id: string; token?: string }
   | { action: 'move'; id: string; team: string; gender: Gender };
 
@@ -40,4 +43,18 @@ export function normalizeName(raw: unknown): string {
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, SUPERTORNEO.maxNameLength);
+}
+
+// Turns what people type into one international format (+34612345678).
+// Spanish mobile/landline numbers may be typed without +34. Returns '' when the
+// input is not a plausible phone number.
+export function normalizePhone(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  let phone = raw.trim().replace(/[\s().\-/]/g, '');
+  if (phone.startsWith('00')) phone = `+${phone.slice(2)}`;
+  if (!phone.startsWith('+')) {
+    if (!/^[6789]\d{8}$/.test(phone)) return '';
+    phone = `+34${phone}`;
+  }
+  return /^\+[1-9]\d{7,14}$/.test(phone) ? phone : '';
 }

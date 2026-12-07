@@ -3,6 +3,7 @@ import type { Config, Context } from '@netlify/functions';
 import {
   SUPERTORNEO,
   normalizeName,
+  normalizePhone,
   type Gender,
   type PublicRoster,
   type RosterAction,
@@ -11,12 +12,15 @@ import {
 // Sign-up sheet for the Supertorneo. Players need no account: joining returns a
 // random token that the browser keeps, and only that token (or the admin key)
 // can rename or remove the entry. The admin key is the ADMIN_KEY env variable.
+// New players also leave a phone number so the organisers can confirm they are
+// coming. Phone numbers are only ever sent to requests with the admin key.
 
 interface StoredEntry {
   id: string;
   name: string;
   tokenHash: string;
   createdAt: string;
+  phone?: string; // missing for players who joined before phones were asked
 }
 
 interface StoredRoster {
@@ -38,16 +42,31 @@ function emptyRoster(): StoredRoster {
   return { teams, updatedAt: null };
 }
 
-function toPublic(roster: StoredRoster): PublicRoster {
+// Builds the roster sent to the browser. Fields are copied one by one (never
+// spread), so phone numbers and token hashes only leave the server when asked
+// for by an organiser.
+function toPublic(roster: StoredRoster, isAdmin = false): PublicRoster {
+  const pick = ({ id, name, phone }: StoredEntry) =>
+    isAdmin ? { id, name, phone: phone ?? '' } : { id, name };
   const teams: PublicRoster['teams'] = {};
   for (const t of SUPERTORNEO.teams) {
     const team = roster.teams[t] ?? { girls: [], boys: [] };
-    teams[t] = {
-      girls: team.girls.map(({ id, name }) => ({ id, name })),
-      boys: team.boys.map(({ id, name }) => ({ id, name })),
-    };
+    teams[t] = { girls: team.girls.map(pick), boys: team.boys.map(pick) };
   }
   return { teams, updatedAt: roster.updatedAt };
+}
+
+// Phone sent with a join or rename. Players must give a valid one when joining;
+// organisers may leave it empty (e.g. adding someone they already know).
+function readPhone(raw: unknown, required: boolean): string {
+  const empty = typeof raw !== 'string' || raw.trim() === '';
+  if (empty) {
+    if (required) throw new RosterError('phone_required');
+    return '';
+  }
+  const phone = normalizePhone(raw);
+  if (!phone) throw new RosterError('phone_invalid');
+  return phone;
 }
 
 async function sha256(value: string): Promise<string> {
@@ -63,7 +82,11 @@ function randomToken(): string {
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store, private',
+      Vary: 'x-admin-key',
+    },
   });
 }
 
@@ -113,12 +136,15 @@ async function apply(
       const { team, gender } = checkSlot(body.team, body.gender);
       const name = normalizeName(body.name);
       if (!name) throw new RosterError('invalid');
+      const phone = readPhone(body.phone, !isAdmin);
       const list = roster.teams[team][gender];
       if (list.length >= SUPERTORNEO.caps[gender]) throw new RosterError('team_full', 409);
       if (nameTaken(roster, name)) throw new RosterError('name_taken', 409);
       const token = randomToken();
       const id = randomToken().slice(0, 12);
-      list.push({ id, name, tokenHash: await sha256(token), createdAt: new Date().toISOString() });
+      const entry: StoredEntry = { id, name, tokenHash: await sha256(token), createdAt: new Date().toISOString() };
+      if (phone) entry.phone = phone;
+      list.push(entry);
       return { id, token };
     }
     case 'rename': {
@@ -128,7 +154,10 @@ async function apply(
       const name = normalizeName(body.name);
       if (!name) throw new RosterError('invalid');
       if (nameTaken(roster, name, found.entry.id)) throw new RosterError('name_taken', 409);
+      // An empty phone keeps the saved one (players never see their saved number).
+      const phone = readPhone(body.phone, false);
       found.entry.name = name;
+      if (phone) found.entry.phone = phone;
       return {};
     }
     case 'leave': {
@@ -184,9 +213,12 @@ export default async (req: Request, context: Context): Promise<Response> => {
     return { roster, etag: result?.etag };
   };
 
+  const adminKey = process.env.ADMIN_KEY;
+  const isAdmin = Boolean(adminKey) && req.headers.get('x-admin-key') === adminKey;
+
   if (req.method === 'GET') {
     const { roster } = await load();
-    return json({ roster: toPublic(roster) });
+    return json({ roster: toPublic(roster, isAdmin) });
   }
 
   if (req.method !== 'POST') return json({ error: 'invalid' }, 405);
@@ -198,9 +230,6 @@ export default async (req: Request, context: Context): Promise<Response> => {
     return json({ error: 'invalid' }, 400);
   }
 
-  const adminKey = process.env.ADMIN_KEY;
-  const isAdmin = Boolean(adminKey) && req.headers.get('x-admin-key') === adminKey;
-
   // Optimistic concurrency: write only if nobody changed the roster since we read
   // it, and retry otherwise. Two people tapping the last slot can't both get it.
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -210,7 +239,7 @@ export default async (req: Request, context: Context): Promise<Response> => {
       extra = await apply(roster, body, isAdmin);
     } catch (err) {
       if (err instanceof RosterError) {
-        return json({ error: err.code, roster: toPublic(roster) }, err.status);
+        return json({ error: err.code, roster: toPublic(roster, isAdmin) }, err.status);
       }
       throw err;
     }
@@ -218,7 +247,7 @@ export default async (req: Request, context: Context): Promise<Response> => {
     const write = etag
       ? await store.setJSON(key, roster, { onlyIfMatch: etag })
       : await store.setJSON(key, roster, { onlyIfNew: true });
-    if (write.modified) return json({ ...extra, roster: toPublic(roster) });
+    if (write.modified) return json({ ...extra, roster: toPublic(roster, isAdmin) });
   }
 
   return json({ error: 'busy' }, 503);

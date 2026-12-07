@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Copy, Pencil, Plus, Shield, X } from 'lucide-react';
+import { Check, Copy, MessageCircle, Pencil, Phone, Plus, Shield, Users, X } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import {
   SUPERTORNEO,
+  normalizePhone,
   type Gender,
   type PublicEntry,
   type PublicRoster,
@@ -103,6 +104,21 @@ function whatsappList(roster: PublicRoster): string {
   return parts.join('\n');
 }
 
+// Organiser-only list with phone numbers, to call or message players.
+function contactsList(roster: PublicRoster, labels: { team: string; girls: string; boys: string; noPhone: string }): string {
+  const lines: string[] = [];
+  for (const t of SUPERTORNEO.teams) {
+    for (const g of GENDERS) {
+      for (const e of roster.teams[t][g]) {
+        lines.push(
+          `${labels.team} ${t} · ${g === 'girls' ? labels.girls : labels.boys} · ${e.name} · ${e.phone || labels.noPhone}`
+        );
+      }
+    }
+  }
+  return lines.join('\n');
+}
+
 async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
@@ -128,16 +144,21 @@ export default function SignupSheet({ language }: Props) {
   const [adminKey, setAdminKey] = useState<string | null>(null);
   const [editing, setEditing] = useState<Editing>(null);
   const [draft, setDraft] = useState('');
+  const [phoneDraft, setPhoneDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<'list' | 'contacts' | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const adminKeyRef = useRef<string | null>(null);
 
   const isAdmin = Boolean(adminKey);
 
   const refresh = useCallback(async () => {
     try {
-      const res = await fetch(API, { cache: 'no-store' });
+      // Organisers get phone numbers too; everyone else gets names only.
+      const headers: Record<string, string> = {};
+      if (adminKeyRef.current) headers['x-admin-key'] = adminKeyRef.current;
+      const res = await fetch(API, { cache: 'no-store', headers });
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       setRoster(data.roster);
@@ -148,7 +169,8 @@ export default function SignupSheet({ language }: Props) {
   }, []);
 
   useEffect(() => {
-    setAdminKey(readAdminKey());
+    adminKeyRef.current = readAdminKey();
+    setAdminKey(adminKeyRef.current);
     refresh();
     const timer = setInterval(() => {
       if (document.visibilityState === 'visible') refresh();
@@ -206,18 +228,21 @@ export default function SignupSheet({ language }: Props) {
   const startJoin = (team: string, gender: Gender) => {
     setEditing({ kind: 'join', team, gender });
     setDraft('');
+    setPhoneDraft('');
     setError(null);
   };
 
   const startRename = (entry: PublicEntry) => {
     setEditing({ kind: 'rename', id: entry.id });
     setDraft(entry.name);
+    setPhoneDraft(entry.phone ?? ''); // only organisers ever receive the saved number
     setError(null);
   };
 
   const cancel = () => {
     setEditing(null);
     setDraft('');
+    setPhoneDraft('');
   };
 
   const save = async () => {
@@ -227,8 +252,17 @@ export default function SignupSheet({ language }: Props) {
       setError(s.errors.emptyName);
       return;
     }
+    const phone = phoneDraft.trim();
+    if (!phone && editing.kind === 'join' && !isAdmin) {
+      setError(s.errors.phone_required);
+      return;
+    }
+    if (phone && !normalizePhone(phone)) {
+      setError(s.errors.phone_invalid);
+      return;
+    }
     if (editing.kind === 'join') {
-      const data = await send({ action: 'join', team: editing.team, gender: editing.gender, name });
+      const data = await send({ action: 'join', team: editing.team, gender: editing.gender, name, phone });
       if (data && typeof data.id === 'string' && typeof data.token === 'string') {
         const next = { ...mine, [data.id]: data.token };
         setMine(next);
@@ -237,7 +271,7 @@ export default function SignupSheet({ language }: Props) {
         cancel();
       }
     } else {
-      const data = await send({ action: 'rename', id: editing.id, token: mine[editing.id], name });
+      const data = await send({ action: 'rename', id: editing.id, token: mine[editing.id], name, phone });
       if (data) cancel();
     }
   };
@@ -258,11 +292,12 @@ export default function SignupSheet({ language }: Props) {
     await send({ action: 'move', id: entry.id, team, gender });
   };
 
-  const handleCopy = async () => {
+  const handleCopy = async (kind: 'list' | 'contacts') => {
     if (!roster) return;
-    if (await copyText(whatsappList(roster))) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+    const text = kind === 'list' ? whatsappList(roster) : contactsList(roster, s);
+    if (await copyText(text)) {
+      setCopied(kind);
+      setTimeout(() => setCopied(null), 2500);
     }
   };
 
@@ -270,13 +305,18 @@ export default function SignupSheet({ language }: Props) {
   const players = countPlayers(roster);
   const myCount = Object.keys(mine).length;
 
+  const phoneRequired = editing?.kind === 'join' && !isAdmin;
+  const inputClass =
+    'min-w-0 flex-1 rounded-md bg-white px-2 py-1.5 text-sm text-slate-900 outline-none ring-2 ring-lime-400';
+
   const nameInput = (
     <form
-      className="flex items-center gap-1"
+      className="flex flex-col gap-1.5"
       onSubmit={(e) => {
         e.preventDefault();
         save();
       }}
+      onKeyDown={(e) => e.key === 'Escape' && cancel()}
     >
       <input
         ref={inputRef}
@@ -285,29 +325,48 @@ export default function SignupSheet({ language }: Props) {
           setDraft(e.target.value);
           setError(null);
         }}
-        onKeyDown={(e) => e.key === 'Escape' && cancel()}
         maxLength={SUPERTORNEO.maxNameLength}
         placeholder={s.namePlaceholder}
         aria-label={s.namePlaceholder}
-        className="min-w-0 flex-1 rounded-md bg-white px-2 py-1.5 text-sm text-slate-900 outline-none ring-2 ring-lime-400"
+        autoComplete="name"
+        className={inputClass}
         disabled={busy}
       />
-      <button
-        type="submit"
-        disabled={busy}
-        aria-label={s.save}
-        className="rounded-md bg-lime-400 p-1.5 text-slate-900 hover:bg-lime-300 disabled:opacity-50"
-      >
-        <Check size={16} />
-      </button>
-      <button
-        type="button"
-        onClick={cancel}
-        aria-label={s.cancel}
-        className="rounded-md p-1.5 text-gray-300 hover:bg-white/10"
-      >
-        <X size={16} />
-      </button>
+      <div className="flex items-center gap-1">
+        <input
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          value={phoneDraft}
+          onChange={(e) => {
+            setPhoneDraft(e.target.value);
+            setError(null);
+          }}
+          maxLength={24}
+          placeholder={phoneRequired ? s.phonePlaceholder : s.phoneOptional}
+          aria-label={phoneRequired ? s.phonePlaceholder : s.phoneOptional}
+          required={phoneRequired}
+          className={inputClass}
+          disabled={busy}
+        />
+        <button
+          type="submit"
+          disabled={busy}
+          aria-label={s.save}
+          className="rounded-md bg-lime-400 p-1.5 text-slate-900 hover:bg-lime-300 disabled:opacity-50"
+        >
+          <Check size={16} />
+        </button>
+        <button
+          type="button"
+          onClick={cancel}
+          aria-label={s.cancel}
+          className="rounded-md p-1.5 text-gray-300 hover:bg-white/10"
+        >
+          <X size={16} />
+        </button>
+      </div>
+      {!isAdmin && <p className="text-[11px] leading-snug text-gray-400">{s.phoneHint}</p>}
     </form>
   );
 
@@ -380,6 +439,26 @@ export default function SignupSheet({ language }: Props) {
                                 <span className="min-w-0 flex-1 truncate" title={entry.name}>
                                   {entry.name}
                                   {own && <span className="ml-1 text-xs font-normal">({s.you})</span>}
+                                  {isAdmin &&
+                                    (entry.phone ? (
+                                      <span className="flex items-center gap-2 text-xs font-normal">
+                                        <a href={`tel:${entry.phone}`} className="inline-flex items-center gap-0.5 underline">
+                                          <Phone size={11} />
+                                          {entry.phone}
+                                        </a>
+                                        <a
+                                          href={`https://wa.me/${entry.phone.slice(1)}`}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          aria-label={`WhatsApp: ${entry.name}`}
+                                          className="inline-flex items-center"
+                                        >
+                                          <MessageCircle size={12} />
+                                        </a>
+                                      </span>
+                                    ) : (
+                                      <span className="block text-xs font-normal text-amber-300">{s.noPhone}</span>
+                                    ))}
                                 </span>
                                 {canEdit && (
                                   <>
@@ -451,13 +530,24 @@ export default function SignupSheet({ language }: Props) {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={handleCopy}
+            onClick={() => handleCopy('list')}
             disabled={!roster}
             className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20 disabled:opacity-50"
           >
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-            {copied ? s.copied : s.copy}
+            {copied === 'list' ? <Check size={16} /> : <Copy size={16} />}
+            {copied === 'list' ? s.copied : s.copy}
           </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => handleCopy('contacts')}
+              disabled={!roster}
+              className="inline-flex items-center gap-2 rounded-lg bg-amber-400/20 px-4 py-2 text-sm font-semibold text-amber-100 hover:bg-amber-400/30 disabled:opacity-50"
+            >
+              {copied === 'contacts' ? <Check size={16} /> : <Users size={16} />}
+              {copied === 'contacts' ? s.contactsCopied : s.copyContacts}
+            </button>
+          )}
           <p className="text-sm text-gray-400">{myCount > 0 ? s.mineHint : s.privacyHint}</p>
         </div>
       </div>
