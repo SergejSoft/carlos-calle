@@ -133,6 +133,7 @@ async function apply(
 ): Promise<Record<string, unknown>> {
   switch (body.action) {
     case 'join': {
+      if (SUPERTORNEO.registrationClosed && !isAdmin) throw new RosterError('closed', 403);
       const { team, gender } = checkSlot(body.team, body.gender);
       const name = normalizeName(body.name);
       if (!name) throw new RosterError('invalid');

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   CalendarDays,
   Gift,
+  Lock,
   Medal,
   Music,
   Package,
@@ -18,6 +19,7 @@ import { IMAGES } from '../constants/images';
 import { trackEvent, trackWhatsAppClick } from '../utils/analytics';
 import SignupSheet from '../components/SignupSheet';
 import { SUPERTORNEO_SEO } from '../data/supertorneoSeo';
+import { SUPERTORNEO } from '../data/supertorneo';
 
 interface Props {
   language: Language;
@@ -129,6 +131,16 @@ export default function Tournaments({ language }: Props) {
                   </p>
                   <p className="text-gray-300 mb-6">{highlight.intro}</p>
 
+                  {SUPERTORNEO.registrationClosed && (
+                    <div className="mb-6 flex items-start gap-3 rounded-lg bg-red-500/15 px-4 py-3 ring-1 ring-red-400/40">
+                      <Lock className="text-red-300 shrink-0 mt-0.5" size={20} />
+                      <div>
+                        <p className="font-bold uppercase tracking-wide text-red-200">{highlight.closedBanner}</p>
+                        <p className="text-sm text-gray-200">{highlight.closedText}</p>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Key numbers */}
                   <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
                     {highlight.stats.map((stat: { value: string; label: string }) => (
@@ -148,7 +160,7 @@ export default function Tournaments({ language }: Props) {
                       className="inline-flex items-center gap-3 bg-lime-400 text-slate-900 px-8 py-4 rounded-lg text-xl font-bold hover:bg-lime-300 transition-colors shadow-lg"
                     >
                       <Users size={26} />
-                      {highlight.cta}
+                      {SUPERTORNEO.registrationClosed ? highlight.closedCta : highlight.cta}
                     </a>
                     <a
                       href={highlightWhatsAppLink}
