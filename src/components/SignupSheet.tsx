@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Copy, MessageCircle, Pencil, Phone, Plus, Shield, Users, X } from 'lucide-react';
+import { Check, Copy, Lock, MessageCircle, Pencil, Phone, Plus, Shield, Users, X } from 'lucide-react';
 import { Language } from '../types';
 import { translations } from '../data/translations';
 import {
@@ -99,7 +99,7 @@ function whatsappList(roster: PublicRoster): string {
     `✅ APUNTADOS: ${girls + boys}/${total}`,
     `👩 ${girls} chicas · 👨 ${boys} chicos`,
     '',
-    `👉 Apúntate aquí: ${PAGE_URL}#apuntate`
+    SUPERTORNEO.registrationClosed ? '🔒 INSCRIPCIÓN CERRADA' : `👉 Apúntate aquí: ${PAGE_URL}#apuntate`
   );
   return parts.join('\n');
 }
@@ -137,7 +137,8 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 export default function SignupSheet({ language }: Props) {
-  const s = translations[language].tournamentsPage.highlight.signup;
+  const highlight = translations[language].tournamentsPage.highlight;
+  const s = highlight.signup;
   const [roster, setRoster] = useState<PublicRoster | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [mine, setMine] = useState<Mine>(readMine);
@@ -152,6 +153,8 @@ export default function SignupSheet({ language }: Props) {
   const adminKeyRef = useRef<string | null>(null);
 
   const isAdmin = Boolean(adminKey);
+  // Closed for players; organisers can still fill or change spots.
+  const closed = SUPERTORNEO.registrationClosed && !isAdmin;
 
   const refresh = useCallback(async () => {
     try {
@@ -374,12 +377,19 @@ export default function SignupSheet({ language }: Props) {
     <div id="apuntate" className="scroll-mt-24 px-6 md:px-10 pb-8 md:pb-10">
       <div className="rounded-xl bg-white/5 p-5 md:p-6 ring-1 ring-white/10">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-2">
-          <h3 className="text-2xl font-bold text-white">{s.title}</h3>
+          <h3 className="text-2xl font-bold text-white">{closed ? s.closedTitle : s.title}</h3>
           <span className="text-sm font-semibold text-lime-400">
             {s.playersCount.replace('{n}', String(players)).replace('{total}', String(total))}
           </span>
         </div>
-        <p className="text-gray-300 mb-5">{s.intro}</p>
+        {SUPERTORNEO.registrationClosed ? (
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-red-500/20 px-3 py-1 text-sm font-semibold text-red-200 ring-1 ring-red-400/40">
+            <Lock size={14} />
+            {highlight.closedBanner}
+          </div>
+        ) : (
+          <p className="text-gray-300 mb-5">{s.intro}</p>
+        )}
 
         {isAdmin && (
           <div className="mb-4 flex items-center gap-2 rounded-lg bg-amber-400/15 px-3 py-2 text-sm text-amber-200">
@@ -397,7 +407,7 @@ export default function SignupSheet({ language }: Props) {
         {!roster ? (
           <p className="py-8 text-center text-gray-400">{loadFailed ? s.errors.load : s.loading}</p>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {SUPERTORNEO.teams.map((t) => {
               const team = roster.teams[t];
               const count = team.girls.length + team.boys.length;
@@ -500,6 +510,7 @@ export default function SignupSheet({ language }: Props) {
                             );
                           })}
                           {free > 0 &&
+                            !closed &&
                             (editing?.kind === 'join' && editing.team === t && editing.gender === g ? (
                               <li>{nameInput}</li>
                             ) : (

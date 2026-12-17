@@ -22,7 +22,7 @@ const homeSummary = `<div id="root"><main style="max-width:720px;margin:0 auto;p
       <h1>Carlos Calle · Escuela y entrenador de pádel en Las Palmas de Gran Canaria</h1>
       <p>Clases de pádel, entrenamiento privado y torneos de pádel en Las Palmas de Gran Canaria para todos los niveles.</p>
       <h2><a href="${TOURNAMENTS_URL}">Supertorneo de Navidad de Pádel · sábado 19 de diciembre de 2026</a></h2>
-      <p>Torneo de pádel por equipos en Las Palmas de Gran Canaria, todo el día. 25€ por jugador con welcome pack. <a href="${TOURNAMENTS_URL}#apuntate">Apúntate aquí</a>.</p>
+      <p>Torneo de pádel por equipos en Las Palmas de Gran Canaria, todo el día. 25€ por jugador con welcome pack. Inscripción cerrada: <a href="${TOURNAMENTS_URL}#apuntate">ver los equipos</a>.</p>
       <ul>
         <li><a href="${TOURNAMENTS_URL}">Torneos de pádel en Las Palmas</a></li>
         <li><a href="${SITE_URL}/private">Entrenamiento privado de pádel</a></li>
